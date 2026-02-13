@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactical Birthday - Coach!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="chalkboard-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="tactical-container">
+        <div class="play-area" id="play-area">
+            <svg viewBox="0 0 400 300" class="play-svg" id="play-svg">
+                <!-- X's and O's will be drawn here -->
+                <defs>
+                    <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="5" result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" />
+                    </filter>
+                </defs>
+            </svg>
+
+            <div class="coach-speech" id="message-container">
+                <div class="speech-bubble">
+                    <h2 class="marker-text">THE WINNING PLAY!</h2>
+                    <p class="message">"Anisha, you've taught us that success isn't just about the final score, but the
+                        game plan we follow every day."</p>
+                    <h1 class="marker-text neon-text">HAPPY BIRTHDAY!</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="draw-play-btn" class="tactical-btn">EXECUTE PLAY</button>
+            <div class="theme-menu"
+                style="margin-top: 20px; display: flex; gap: 15px; justify-content: center; font-size: 0.8rem;">
+                <a href="../index.html" class="theme-switch">CHAMPION</a>
+                <span style="color: #1e293b;">|</span>
+                <a href="../theme-legacy/index.html" class="theme-switch">LEGACY</a>
+                <span style="color: #1e293b;">|</span>
+                <a href="../theme-cyber/index.html" class="theme-switch">CYBER</a>
+                <span style="color: #1e293b;">|</span>
+                <a href="../theme-legend/index.html" class="theme-switch" style="color: #fff">LEGEND</a>
+                <span style="color: #1e293b;">|</span>
+                <a href="../theme-flow/index.html" class="theme-switch" style="color: #b6eada">FLOW</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

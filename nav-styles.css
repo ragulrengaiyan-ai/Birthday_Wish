@@ -1,0 +1,30 @@
+.card-nav {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+}
+
+.card-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    opacity: 0.6;
+}
+
+.card-nav a:hover {
+    color: var(--primary);
+    opacity: 1;
+}
+
+.active-flow {
+    color: var(--primary) !important;
+    opacity: 1 !important;
+    text-shadow: 0 0 10px var(--primary-glow);
+}

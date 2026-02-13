@@ -1,0 +1,191 @@
+:root {
+    --chalk-white: #f1f5f9;
+    --board-green: #064e3b;
+    --neon-blue: #38bdf8;
+    --neon-pink: #f472b6;
+    --font-marker: 'Permanent Marker', cursive;
+    --font-tech: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #020617;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: var(--font-tech);
+    color: var(--chalk-white);
+}
+
+.chalkboard-bg {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: radial-gradient(circle at center, #065f46 0%, #064e3b 100%);
+    border: 12px solid #1e293b;
+    border-radius: 8px;
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5), 0 20px 50px rgba(0, 0, 0, 0.8);
+    z-index: -1;
+}
+
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.tactical-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    z-index: 10;
+    text-align: center;
+}
+
+.play-area,
+.controls {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 1s forwards;
+}
+
+.controls {
+    animation-delay: 0.5s;
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.play-area {
+    position: relative;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    margin-bottom: 30px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.play-svg {
+    width: 100%;
+    height: 100%;
+    filter: url(#chalk);
+}
+
+.marker-text {
+    font-family: var(--font-marker);
+    letter-spacing: 2px;
+}
+
+.neon-text {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+    font-size: 3rem;
+    margin-top: 10px;
+}
+
+.coach-speech {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(15, 23, 42, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 30px rgba(244, 114, 182, 0.3);
+    pointer-events: none;
+}
+
+.coach-speech.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 15px 0;
+    font-style: italic;
+    color: #cbd5e1;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.tactical-btn {
+    background: none;
+    border: 2px solid var(--chalk-white);
+    color: var(--chalk-white);
+    padding: 15px 40px;
+    font-family: var(--font-marker);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.tactical-btn:hover {
+    background: var(--chalk-white);
+    color: var(--board-green);
+    transform: translateY(-2px);
+}
+
+.theme-menu {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.theme-switch {
+    color: var(--neon-blue);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.theme-switch:hover {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .neon-text {
+        font-size: 2rem;
+    }
+
+    .coach-speech {
+        width: 90%;
+        padding: 20px;
+    }
+}

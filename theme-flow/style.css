@@ -1,0 +1,214 @@
+:root {
+    --flow-bg: #03001c;
+    --flow-accent: #b6eada;
+    --flow-primary: #5b8fb9;
+    --flow-secondary: #301e67;
+    --text: #f1f6f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--flow-bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+.background-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    filter: blur(80px);
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+}
+
+.flow-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.glass-orb {
+    background: rgba(48, 30, 103, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(182, 234, 218, 0.2);
+    border-radius: 50%;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.1);
+    animation: orb-float 8s ease-in-out infinite, orb-glow 4s ease-in-out infinite alternate;
+    position: relative;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-name: orb-float, orb-glow, orb-entrance;
+}
+
+@keyframes orb-entrance {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes orb-glow {
+    from {
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+
+    to {
+        box-shadow: 0 0 60px rgba(182, 234, 218, 0.4);
+    }
+}
+
+
+@keyframes orb-float {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.02);
+    }
+}
+
+.flow-badge {
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    color: var(--flow-accent);
+    opacity: 0.6;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.flow-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.accent {
+    color: var(--flow-accent);
+    text-shadow: 0 0 20px rgba(182, 234, 218, 0.4);
+}
+
+.flow-message {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(241, 246, 249, 0.8);
+    margin-bottom: 30px;
+}
+
+.interactive-element {
+    position: relative;
+    display: inline-block;
+}
+
+.pulse-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: var(--flow-accent);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.2;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+.flow-btn {
+    background: none;
+    border: 2px solid var(--flow-accent);
+    color: var(--flow-accent);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.flow-btn:hover {
+    background: var(--flow-accent);
+    color: var(--flow-secondary);
+    box-shadow: 0 0 30px var(--flow-accent);
+}
+
+.flow-nav {
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.flow-nav a {
+    color: rgba(241, 246, 249, 0.4);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.flow-nav a:hover {
+    color: var(--flow-accent);
+}
+
+@media (max-width: 480px) {
+    .glass-orb {
+        width: 320px;
+        height: 320px;
+        padding: 25px;
+    }
+
+    .flow-title {
+        font-size: 2rem;
+    }
+}

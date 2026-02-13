@@ -1,0 +1,336 @@
+:root {
+    --cyber-cyan: #0ff;
+    --cyber-purple: #bc13fe;
+    --cyber-indigo: #0b0e23;
+    --cyber-pink: #ff0055;
+    --font-cyber: 'Orbitron', sans-serif;
+    --font-data: 'Rajdhani', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cyber-indigo);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    font-family: var(--font-data);
+}
+
+.cyber-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #0b0e23 0%, #1a1b3a 100%);
+    z-index: -2;
+}
+
+.cyber-bg::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 255, 255, 0.03) 1px, rgba(0, 255, 255, 0.03) 2px);
+    background-size: 100% 4px;
+    animation: move-bg 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes move-bg {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.scan-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 20px var(--cyber-cyan);
+    z-index: 100;
+    pointer-events: none;
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        top: -5%;
+    }
+
+    100% {
+        top: 105%;
+    }
+}
+
+.cyber-container {
+    padding: 20px;
+    width: 100%;
+    max-width: 450px;
+    z-index: 10;
+}
+
+.cyber-badge {
+    font-family: var(--font-cyber);
+    font-size: 0.7rem;
+    color: var(--cyber-cyan);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px var(--cyber-cyan);
+}
+
+.cyber-card {
+    position: relative;
+    background: rgba(11, 14, 35, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 4px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.energy-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.energy-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--cyber-purple);
+    box-shadow: inset 0 0 20px var(--cyber-purple);
+    animation: pulse-energy 2s ease-in-out infinite;
+}
+
+@keyframes pulse-energy {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.neon-title {
+    font-family: var(--font-cyber);
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 0 0 5px white, 0 0 10px var(--cyber-cyan), 0 0 20px var(--cyber-cyan);
+    margin-bottom: 5px;
+}
+
+.neon-subtitle {
+    font-family: var(--font-cyber);
+    font-size: 0.9rem;
+    color: var(--cyber-purple);
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.data-grid {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.data-node {
+    text-align: left;
+}
+
+.node-label {
+    font-size: 0.7rem;
+    color: var(--cyber-cyan);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.node-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--cyber-cyan);
+    box-shadow: 0 0 10px var(--cyber-cyan);
+}
+
+.terminal-box {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 2px solid var(--cyber-cyan);
+    padding: 15px;
+    min-height: 80px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.matrix-text {
+    font-size: 0.9rem;
+    color: white;
+    line-height: 1.5;
+}
+
+.cyber-btn {
+    width: 100%;
+    background: none;
+    border: 1px solid var(--cyber-cyan);
+    color: var(--cyber-cyan);
+    padding: 15px;
+    font-family: var(--font-cyber);
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-btn:hover {
+    background: var(--cyber-cyan);
+    color: var(--cyber-indigo);
+    box-shadow: 0 0 30px var(--cyber-cyan);
+}
+
+.theme-nav {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.theme-nav a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.theme-nav a:hover {
+    color: var(--cyber-cyan);
+}
+
+/* Cyber Celebration Animations */
+.cyber-firework {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: cyberFireworkExplode 1s ease-out forwards;
+}
+
+@keyframes cyberFireworkExplode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+.cyber-balloon {
+    position: fixed;
+    bottom: -100px;
+    z-index: 90;
+    pointer-events: none;
+    animation: cyberBalloonRise 6s linear forwards;
+}
+
+@keyframes cyberBalloonRise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(15deg);
+        opacity: 0;
+    }
+}
+
+.glitch-intense {
+    animation: glitch-loop 0.1s infinite !important;
+}
+
+@keyframes glitch-loop {
+    0% {
+        transform: translate(0);
+        text-shadow: 0 0 10px var(--cyber-cyan);
+    }
+
+    20% {
+        transform: translate(-2px, 2px);
+        text-shadow: 2px 0 red, -2px 0 blue;
+    }
+
+    40% {
+        transform: translate(-2px, -2px);
+        text-shadow: -2px 0 var(--cyber-pink), 2px 0 var(--cyber-cyan);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+        text-shadow: 2px 0 blue, -2px 0 red;
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+        text-shadow: -2px 0 var(--cyber-cyan), 2px 0 var(--cyber-pink);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .neon-title {
+        font-size: 1.8rem;
+    }
+
+    .cyber-card {
+        padding: 25px;
+    }
+}

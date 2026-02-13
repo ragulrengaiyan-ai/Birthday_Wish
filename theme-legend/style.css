@@ -1,0 +1,356 @@
+:root {
+    --cinema-black: #020202;
+    --gold-bright: #ffd700;
+    --gold-fade: rgba(255, 215, 0, 0.3);
+    --font-heading: 'Cinzel', serif;
+    --font-title: 'Bebas Neue', cursive;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cinema-black);
+    color: #eee;
+    font-family: var(--font-body);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Curtain Reveal */
+.curtain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    transition: visibility 2s;
+}
+
+.curtain-container.open {
+    pointer-events: none;
+}
+
+.curtain-half {
+    flex: 1;
+    height: 100%;
+    background: #800000;
+    background-image: repeating-linear-gradient(90deg, #600 0px, #600 30px, #800 60px);
+    transition: transform 2s cubic-bezier(0.7, 0, 0.3, 1);
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.8);
+}
+
+.curtain-half.left {
+    transform-origin: left;
+}
+
+.curtain-half.right {
+    transform-origin: right;
+}
+
+.curtain-container.open .left {
+    transform: translateX(-100%);
+}
+
+.curtain-container.open .right {
+    transform: translateX(100%);
+}
+
+.curtain-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    color: gold;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    transition: opacity 1s;
+    z-index: 1001;
+}
+
+.curtain-container.open .curtain-title {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Visual Elements */
+.lens-flare {
+    position: fixed;
+    top: 10%;
+    left: 10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 100px rgba(0, 150, 255, 0.1);
+    z-index: -1;
+    filter: blur(40px);
+}
+
+.dust-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Main Container */
+.cinema-container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 40px 20px;
+    z-index: 10;
+    text-align: center;
+    opacity: 0;
+    animation: cinemaFadeIn 1.5s forwards 1.2s;
+    /* Wait for curtain */
+}
+
+@keyframes cinemaFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.studio-text {
+    font-size: 0.6rem;
+    letter-spacing: 5px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.movie-title {
+    font-family: var(--font-title);
+    font-size: 7rem;
+    line-height: 1;
+    letter-spacing: 15px;
+    margin-bottom: 0px;
+    background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.movie-subtitle {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--gold-bright);
+    margin-top: -10px;
+}
+
+.central-focus {
+    position: relative;
+    margin: 60px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spotlight {
+    position: absolute;
+    top: -50px;
+    width: 300px;
+    height: 400px;
+    background: radial-gradient(ellipse at top, rgba(255, 215, 0, 0.1) 0%, transparent 60%);
+    transform: rotate(15deg);
+    z-index: -1;
+}
+
+.legend-badge {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+}
+
+.glow-ring {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 50%;
+    animation: ring-pulse 4s infinite;
+}
+
+@keyframes ring-pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Cinematic Celebration Animations */
+.legend-badge {
+    transition: transform 0.3s ease;
+}
+
+.celebrating .legend-badge {
+    animation: badge-pulse 1s infinite alternate;
+}
+
+@keyframes badge-pulse {
+    from {
+        transform: scale(1);
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+    }
+
+    to {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.8));
+    }
+}
+
+.firework-cinema {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    border-radius: 50%;
+    animation: fireworkCinemaMove forwards;
+}
+
+@keyframes fireworkCinemaMove {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+.spotlight-active {
+    animation: spotlight-sweep 4s infinite alternate;
+}
+
+@keyframes spotlight-sweep {
+    from {
+        transform: rotate(10deg);
+        filter: brightness(1);
+    }
+
+    to {
+        transform: rotate(20deg);
+        filter: brightness(1.5);
+    }
+}
+
+.credits-roll {
+    margin-top: 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.5s ease 2s;
+}
+
+.credits-roll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.credit-item {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.white-text {
+    color: #fff;
+    font-weight: 700;
+}
+
+.white-text-gold {
+    color: gold;
+    font-weight: 900;
+}
+
+.final-wish {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-style: italic;
+    margin: 30px 0;
+    color: #ccc;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hb-wish {
+    font-family: var(--font-title);
+    font-size: 4rem;
+    letter-spacing: 12px;
+}
+
+.gold-shimmer {
+    background: linear-gradient(90deg, #aa8d2e 0%, #ffd700 50%, #aa8d2e 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.cinema-nav {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    flex-wrap: wrap;
+}
+
+.cinema-nav a {
+    color: #444;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.cinema-nav a:hover {
+    color: var(--gold-bright);
+}
+
+@media (max-width: 480px) {
+    .movie-title {
+        font-size: 4rem;
+        letter-spacing: 8px;
+    }
+
+    .hb-wish {
+        font-size: 2.5rem;
+        letter-spacing: 6px;
+    }
+
+    .curtain-title {
+        font-size: 1.2rem;
+    }
+}
