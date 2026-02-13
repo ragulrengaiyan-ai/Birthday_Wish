@@ -77,6 +77,19 @@ body {
     text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
     transition: opacity 1s;
     z-index: 1001;
+    text-align: center;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.curtain-subtitle {
+    display: block;
+    font-size: 1.2rem;
+    color: rgba(255, 215, 0, 0.7);
+    margin-top: 10px;
+    letter-spacing: 10px;
 }
 
 .curtain-container.open .curtain-title {
